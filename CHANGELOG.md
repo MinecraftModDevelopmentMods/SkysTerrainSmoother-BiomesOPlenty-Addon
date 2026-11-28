@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4.120012
+
+- Smooth origin grass, coloured sand, mossy black sand and natural sandstone where they occur in Biomes O’ Plenty.
+
 ## 0.1.3.120012
 
 - Use the updated smoothing engine, snow rules and material settings.
