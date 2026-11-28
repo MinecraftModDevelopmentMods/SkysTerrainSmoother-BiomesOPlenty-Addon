@@ -63,7 +63,7 @@ public final class ClientProbe extends ProbeProxy {
                 RecipePreviewModels.check(minecraft, recipeDisplays);
                 RecipeBookGroupChecks.run(minecraft, recipeDisplays);
                 // Item components become available when the world registries open.
-                var coarse = zone.moddev.mc.skysterrainsmootherbop.CoarseDirtSlab.BLOCK.asItem();
+                var coarse = zone.moddev.mc.skysterrainsmoother.content.CoarseDirtSlab.registeredBlock().asItem();
                 RecipePreviewModels.checkModel(minecraft, new net.minecraft.world.item.ItemStack(coarse));
                 zone.moddev.mc.skysterrainsmoother.SkysTerrainSmoother.logger.info(
                         "TERRAIN_BOP_SOIL_MODELS_PASS states=" + recoveredSoilStates);
