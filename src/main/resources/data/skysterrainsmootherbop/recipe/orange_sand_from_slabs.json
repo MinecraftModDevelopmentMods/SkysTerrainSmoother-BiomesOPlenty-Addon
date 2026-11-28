@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "group": "skys/result/biomesoplenty/orange_sand",
+  "pattern": [
+    "SS"
+  ],
+  "key": {
+    "S": "skysterrainsmootherbop:orange_sand_slab"
+  },
+  "result": {
+    "id": "biomesoplenty:orange_sand"
+  }
+}
