@@ -38,17 +38,19 @@ class NativeContractTest {
     }
 
     @Test
-    void playableCoarseDirtSlabsUseTheNativeShovelTag() throws Exception {
+    void theAddOnSandSlabsUseTheNativeShovelTag() throws Exception {
         JsonArray values = read(RESOURCES.resolve("data/minecraft/tags/block/mineable/shovel.json"))
                 .getAsJsonObject().getAsJsonArray("values");
-        assertEquals(1, values.size());
-        assertEquals("skysterrainsmootherbop:dirt_slab_00", values.get(0).getAsString());
+        Set<String> slabs = new HashSet<>();
+        values.forEach(value -> slabs.add(value.getAsString()));
+        assertEquals(Set.of("skysterrainsmootherbop:white_sand_slab", "skysterrainsmootherbop:orange_sand_slab",
+                "skysterrainsmootherbop:black_sand_slab", "skysterrainsmootherbop:mossy_black_sand_slab"), slabs);
     }
 
     @Test
-    void onlyTheAddOnCoarseDirtSlabRecipesHaveTheirOwnUnlocks() throws Exception {
+    void theAddOnSandRecipesHaveDistinctUnlocks() throws Exception {
         JsonArray manifest = read(Paths.get("src/main/recipe-book/recipes.json")).getAsJsonArray();
-        assertEquals(4, manifest.size());
+        assertEquals(8, manifest.size());
         Set<String> ids = new HashSet<>();
         for (JsonElement row : manifest) {
             String id = row.getAsJsonObject().get("recipe").getAsString();
@@ -64,14 +66,20 @@ class NativeContractTest {
                     id + " needs a named ingredient for " + ingredient.getKey());
                 assertTrue(value.getAsString().matches("#?[a-z0-9_.-]+:[a-z0-9_./-]+"), id);
             });
-            assertFalse(recipe.toString().contains("biomesoplenty:"), "Removed native items are not recipe inputs");
             assertFalse(recipe.toString().contains("\"data\""), "Recipe ingredients use flat item identities");
-            assertTrue(recipe.getAsJsonObject("result").get("count").getAsInt() > 0);
+            JsonObject result = recipe.getAsJsonObject("result");
+            assertTrue(!result.has("count") || result.get("count").getAsInt() > 0);
         }
 
-        String recipePrefix = "skysterrainsmootherbop:dirt/coarse_loamy/";
-        assertEquals(Set.of(recipePrefix + "slab", recipePrefix + "full_block",
-                recipePrefix + "step", recipePrefix + "slab_from_steps"), ids);
+        assertEquals(Set.of(
+                "skysterrainsmootherbop:black_sand_from_slabs",
+                "skysterrainsmootherbop:black_sand_slab",
+                "skysterrainsmootherbop:mossy_black_sand_from_slabs",
+                "skysterrainsmootherbop:mossy_black_sand_slab",
+                "skysterrainsmootherbop:orange_sand_from_slabs",
+                "skysterrainsmootherbop:orange_sand_slab",
+                "skysterrainsmootherbop:white_sand_from_slabs",
+                "skysterrainsmootherbop:white_sand_slab"), ids);
         Path recipeRoot = RESOURCES.resolve("data/skysterrainsmootherbop/recipe");
         try (Stream<Path> files = Files.walk(recipeRoot)) {
             Set<String> recipeFiles = new HashSet<>();
