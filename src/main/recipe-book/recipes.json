@@ -1622,5 +1622,25 @@
         "data": 7
       }
     ]
+  },
+  {
+    "recipe": "skysterrainsmootherbop:white_sand_slab",
+    "owner": "skysterrainsmootherbop",
+    "ingredients": [
+      {
+        "item": "biomesoplenty:white_sand",
+        "data": 0
+      }
+    ]
+  },
+  {
+    "recipe": "skysterrainsmootherbop:white_sand_from_slabs",
+    "owner": "skysterrainsmootherbop",
+    "ingredients": [
+      {
+        "item": "skysterrainsmootherbop:white_sand_slab",
+        "data": 0
+      }
+    ]
   }
 ]

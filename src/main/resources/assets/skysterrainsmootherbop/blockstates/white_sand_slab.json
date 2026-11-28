@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "half=bottom": {
+      "model": "skysterrainsmootherbop:white_sand_slab"
+    },
+    "half=top": {
+      "model": "skysterrainsmootherbop:white_sand_slab_top"
+    }
+  }
+}

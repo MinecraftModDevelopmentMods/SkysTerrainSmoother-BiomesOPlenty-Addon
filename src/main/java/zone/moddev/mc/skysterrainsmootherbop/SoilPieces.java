@@ -230,6 +230,7 @@ public final class SoilPieces {
             }
         }
 
+        WhiteSandContent.registerTerrain();
         GrassSlabsApi.registerSpreadRule(SkysTerrainSmootherBop.ID, SoilLifecycle::spreadResult);
     }
 

@@ -33,6 +33,14 @@ class ResourceContractTest {
                         assertFalse(json.get("parent").getAsString().endsWith("_grass"));
                     }
 
+                    if (path.getFileName().toString().equals("white_sand_slab.json")) {
+                        assertEquals("biomesoplenty:blocks/white_sand",
+                                json.getAsJsonObject("textures").get("top").getAsString());
+                        assertEquals(variant.getKey().equals("half=bottom") ? "minecraft:block/half_slab"
+                                : "minecraft:block/upper_slab", json.get("parent").getAsString());
+                        states++;
+                        continue;
+                    }
                     JsonArray elements = new JsonParser()
                             .parse(text(
                                     ROOT.resolve("models/" + json.get("parent").getAsString().split(":")[1] + ".json")))
@@ -44,7 +52,7 @@ class ResourceContractTest {
             }
         }
 
-        assertEquals(21, palettes);
+        assertEquals(22, palettes);
         assertTrue(states >= 504);
 
         Set<String> registryIds = new TreeSet<>();
@@ -62,6 +70,7 @@ class ResourceContractTest {
                 "path_corner_00", "path_corner_01")) {
             registryIds.add(name + ".json");
         }
+        registryIds.add("white_sand_slab.json");
         try (java.util.stream.Stream<Path> files = Files.list(ROOT.resolve("blockstates"))) {
             assertEquals(registryIds, files.map(path -> path.getFileName().toString())
                     .collect(java.util.stream.Collectors.toCollection(TreeSet::new)));
