@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4.120011
+
+- Smooth origin grass, coloured sand, mossy black sand and natural sandstone where they occur in Biomes O’ Plenty.
+
 ## 0.1.3.120011
 
 - Keep translated names and settings readable when building on Windows.
