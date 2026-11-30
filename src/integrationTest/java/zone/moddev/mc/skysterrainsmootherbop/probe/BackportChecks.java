@@ -27,7 +27,16 @@ final class BackportChecks {
                 RuntimeProbe.require(material.group == MaterialGroup.SOIL, "native BOP soils follow the soil switch");
                 soils++;
             } else if (material.id.getNamespace().equals("biomesoplenty")) {
-                RuntimeProbe.require(material.group == MaterialGroup.STONE, "BOP rocks follow the stone switch");
+                boolean sand = material.id.getPath().equals("white_sand");
+                RuntimeProbe.require(material.group == (sand ? MaterialGroup.SAND_AND_GRAVEL : MaterialGroup.STONE),
+                        "BoP sand and stone follow their own settings");
+                if (sand) {
+                    RuntimeProbe.require(material.step(0) == null && material.corner(0) == null,
+                            "White sand smooths with a falling slab");
+                } else if (material.id.getPath().equals("white_sandstone")) {
+                    RuntimeProbe.require(material.step(0) != null && material.corner(0) != null,
+                            "White sandstone offers every smoothing shape");
+                }
             }
         }
         RuntimeProbe.require(soils == 14, "all eight grass and six dirt mappings remain available");

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2.112021
+
+- Smooth BoP white sand and white sandstone with matching pieces.
+
 ## 0.1.1.112021
 
 - Stop snow layers hovering over BOP soil pieces and paths, and clear old unsupported layers during normal updates.
