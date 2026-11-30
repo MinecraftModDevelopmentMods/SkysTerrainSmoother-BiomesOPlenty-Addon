@@ -31,21 +31,21 @@ side="BOTH"
 [[dependencies.${mod_id}]]
 modId="skysbuildingpieces"
 type="required"
-versionRange="[0.3.10.121012,0.4)"
+versionRange="[0.3.13.121012,0.4)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="skysterrainsmoother"
 type="required"
-versionRange="[0.1.2.121012,0.2)"
+versionRange="[0.1.4.121012,0.2)"
 ordering="AFTER"
 side="BOTH"
 
 [[dependencies.${mod_id}]]
 modId="skysbuildingpiecesbop"
 type="required"
-versionRange="[0.2.6.121012,0.3)"
+versionRange="[0.2.8.121012,0.3)"
 ordering="AFTER"
 side="BOTH"
 
