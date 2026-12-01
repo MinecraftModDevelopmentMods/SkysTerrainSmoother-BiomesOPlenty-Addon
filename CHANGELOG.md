@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4.2601022
+
+- Smooth origin grass, coloured sand, mossy black sand and natural sandstone where they occur in Biomes O’ Plenty.
+
 ## 0.1.3.2601022
 
 BOP smoothing follows the current terrain engine and material settings, with one recipe-book entry for each distinct result.

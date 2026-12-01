@@ -18,7 +18,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.server.level.ServerLevel;
 import zone.moddev.mc.skysbuildingpieces.content.Pieces;
-import zone.moddev.mc.skysterrainsmootherbop.CoarseDirtSlab;
+import zone.moddev.mc.skysterrainsmoother.content.CoarseDirtSlab;
 
 /** Real item placement and fluid checks for the retained coarse soil slab. */
 final class CoarseSlabChecks {
@@ -31,13 +31,13 @@ final class CoarseSlabChecks {
         world.getChunkAt(position).fillBiomesFromNoise((quartX, quartY, quartZ, sampler) -> warm, world.getChunkSource().randomState().sampler());
         world.setBlock(position.below(), Blocks.STONE.defaultBlockState(), 18);
         for (SlabType half : new SlabType[] { SlabType.BOTTOM, SlabType.TOP }) {
-            world.setBlock(position, CoarseDirtSlab.BLOCK.defaultBlockState().setValue(SlabBlock.TYPE, half), 18);
+            world.setBlock(position, CoarseDirtSlab.registeredBlock().defaultBlockState().setValue(SlabBlock.TYPE, half), 18);
             ItemStack held = Pieces.stack(world.getBlockState(position), 2);
             RuntimeProbe.require(BuiltInRegistries.ITEM.getKey(held.getItem()).toString().equals("skysterrainsmootherbop:coarse_dirt_slab"),
                     "The coarse slab uses its flat playable item, not the hidden carrier");
-            RuntimeProbe.require(CoarseDirtSlab.BLOCK.asItem() == held.getItem(),
+            RuntimeProbe.require(CoarseDirtSlab.registeredBlock().asItem() == held.getItem(),
                     "Coarse slab item identity is stable after registry reload: block="
-                            + BuiltInRegistries.ITEM.getKey(CoarseDirtSlab.BLOCK.asItem()) + " held=" + BuiltInRegistries.ITEM.getKey(held.getItem()));
+                            + BuiltInRegistries.ITEM.getKey(CoarseDirtSlab.registeredBlock().asItem()) + " held=" + BuiltInRegistries.ITEM.getKey(held.getItem()));
             player.setItemInHand(InteractionHand.MAIN_HAND, held);
             Direction face = half == SlabType.BOTTOM ? Direction.UP : Direction.DOWN;
             InteractionResult used = held.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND,
@@ -50,9 +50,9 @@ final class CoarseSlabChecks {
                             + " action=" + used + " remaining=" + held.getCount()
                             + " state=" + world.getBlockState(position));
 
-            BlockState dry = CoarseDirtSlab.BLOCK.defaultBlockState().setValue(SlabBlock.TYPE, half);
+            BlockState dry = CoarseDirtSlab.registeredBlock().defaultBlockState().setValue(SlabBlock.TYPE, half);
             world.setBlock(position, dry, 18);
-            RuntimeProbe.require(CoarseDirtSlab.BLOCK.placeLiquid(world, position, dry,
+            RuntimeProbe.require(CoarseDirtSlab.registeredBlock().placeLiquid(world, position, dry,
                     Fluids.WATER.getSource(false)), "Coarse slabs use native waterlogging");
             RuntimeProbe.require(world.getBlockState(position).getValue(SlabBlock.WATERLOGGED), "Water remains in the slab");
             world.setBlock(position, dry, 18);
@@ -73,12 +73,12 @@ final class CoarseSlabChecks {
             RuntimeProbe.require(!world.getBlockState(position).getValue(BlockStateProperties.SNOWY),
                     "Warm coarse slabs clear their snow cap when the neighbouring snow is removed");
             var plant = Blocks.OAK_SAPLING.defaultBlockState();
-            RuntimeProbe.require((CoarseDirtSlab.BLOCK.canSustainPlant(dry, world, position, Direction.UP, plant)
+            RuntimeProbe.require((CoarseDirtSlab.registeredBlock().canSustainPlant(dry, world, position, Direction.UP, plant)
                             == net.minecraft.util.TriState.TRUE) == (half == SlabType.TOP)
-                            && CoarseDirtSlab.BLOCK.canSustainPlant(dry, world, position, Direction.EAST, plant)
+                            && CoarseDirtSlab.registeredBlock().canSustainPlant(dry, world, position, Direction.EAST, plant)
                             == net.minecraft.util.TriState.FALSE,
                     "Only a complete dry upper face supports a plant");
-            RuntimeProbe.require(CoarseDirtSlab.BLOCK.canSustainPlant(dry.setValue(SlabBlock.WATERLOGGED, true),
+            RuntimeProbe.require(CoarseDirtSlab.registeredBlock().canSustainPlant(dry.setValue(SlabBlock.WATERLOGGED, true),
                             world, position, Direction.UP, plant) == net.minecraft.util.TriState.FALSE,
                     "Waterlogged coarse slabs reject dry-land plants");
 
