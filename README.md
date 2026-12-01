@@ -18,9 +18,9 @@ Use NeoForge 26.2.0.45-beta and Java 25 with these matching mods on both client 
 - Biomes O' Plenty 26.2.0.0.28.
 - TerraBlender 26.2.0.0.2 and GlitchCore 26.2.0.0.0, required by BOP.
 - Sky's Grass Slabs 1.2.1.2602002.
-- Sky's Building Pieces 0.3.11.2602002.
-- Sky's Building Pieces BOP add-on 0.2.7.2602002.
-- Sky's Terrain Smoother 0.1.4.2602002.
+- Sky's Building Pieces 0.3.12.2602002.
+- Sky's Building Pieces BOP add-on 0.2.8.2602002.
+- Sky's Terrain Smoother 0.1.5.2602002.
 
 BOP now uses vanilla grass and dirt for its ordinary ground. Terrain Smoother
 already handles those states in BOP biomes. This add-on also connects the
