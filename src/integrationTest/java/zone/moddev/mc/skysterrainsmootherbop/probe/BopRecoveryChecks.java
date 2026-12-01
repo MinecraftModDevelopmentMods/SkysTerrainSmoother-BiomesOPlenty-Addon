@@ -56,7 +56,7 @@ final class BopRecoveryChecks {
                                 + palette.id + "/" + metadata + " actual=" + recovered);
                 RuntimeProbe.require(!target.hasBlockEntity() && target.getFluidState().isEmpty(),
                         "Recovered pieces are dry and have no block entity");
-                RuntimeProbe.require(target.getBlock() == zone.moddev.mc.skysterrainsmootherbop.CoarseDirtSlab.BLOCK
+                RuntimeProbe.require(target.getBlock() == zone.moddev.mc.skysterrainsmoother.content.CoarseDirtSlab.registeredBlock()
                                 || !ForgeRegistries.BLOCKS.getKey(target.getBlock()).getNamespace().equals("skysterrainsmootherbop"),
                         "A removed soil becomes an available playable piece");
                 int orientation = metadata % palette.orientations;
@@ -199,7 +199,7 @@ final class BopRecoveryChecks {
             }
             recipes++;
         }
-        RuntimeProbe.require(recipes == 4, "The add-on owns only its distinct coarse dirt slab recipes");
+        RuntimeProbe.require(recipes == 12, "The saved coarse dirt recipes and new sand recipes each appear once");
         return recipes + ReplacementRecipeChecks.run(world);
     }
 }
